@@ -4,8 +4,8 @@ Real-time fatigue alarm from a webcam: detects closed eyes and repeated yawning,
 
 ![Python](https://img.shields.io/badge/-Python-informational) ![OpenCV](https://img.shields.io/badge/-OpenCV-informational) ![MediaPipe](https://img.shields.io/badge/-MediaPipe-informational) ![Raspberry Pi](https://img.shields.io/badge/-Raspberry%20Pi-informational) ![Computer Vision](https://img.shields.io/badge/-Computer%20Vision-informational)
 
-![Demo](docs/demo.gif)
-<!-- TODO: record a 10–20 s demo and save it as docs/demo.gif -->
+<!-- TODO: record a 10–20 s demo, save it as docs/demo.gif, then add this line here:
+![Demo](docs/demo.gif) -->
 
 ## Overview
 MediaPipe Face Mesh gives 468 facial landmarks per frame. From them the system computes the **Eye Aspect Ratio** (EAR) and **Mouth Aspect Ratio** (MAR). A small state machine raises an alert when eyes stay closed longer than a set time (ignoring normal blinks) or when several yawns happen within a time window. Runs on a laptop or on a Raspberry Pi with a GPIO buzzer.
@@ -20,7 +20,7 @@ MediaPipe Face Mesh gives 468 facial landmarks per frame. From them the system c
 
 ## Architecture
 ```mermaid
-flowchart LR
+flowchart TD
   C[Camera] --> M[MediaPipe Face Mesh]
   M --> E[EAR both eyes]
   M --> Y[MAR mouth]
